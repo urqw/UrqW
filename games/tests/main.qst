@@ -665,6 +665,17 @@ x = FileURL("")
 if error === 1 then proc passed else proc failed
 pln FileURL("") =##62$ error = 1: #status$
 
+pln <h4>Function</h4>
+if FunctionCall("Max", 1, 2, 3) = 3 then proc passed else proc failed
+pln FunctionCall("Max", 1, 2, 3) =##62$ 3: #status$
+error = 0
+if FunctionCall("FileExists", "") === false and error === 1 then proc passed else proc failed
+pln FunctionCall("FileExists", "") =##62$ false and error = 1: #status$
+if FunctionExists("Min") === true then proc passed else proc failed
+pln FunctionExists("Min") =##62$ true: #status$
+if FunctionExists("undeclared_function") === false then proc passed else proc failed
+pln FunctionExists("undeclared_function") =##62$ false: #status$
+
 pln <h4>Checking</h4>
 arr = "[]"
 obj = "{}"

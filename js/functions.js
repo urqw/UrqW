@@ -505,6 +505,39 @@ var functions = {
     },
 
     /**
+     * Function Functions
+     */
+
+    // Calls a function with arguments.
+    functioncall(name, ...args) {
+        if (arguments.length === 0) {
+            throw new Error('The functioncall() function requires at least 1 argument.');
+        }
+        if (typeof name !== 'string') {
+            throw new Error('Invalid argument #1 for function functioncall(): it must be a string.');
+        }
+        name = name.toLowerCase().trim();
+        if (typeof functions[name] !== 'function') {
+            throw new Error(`Function "${name}" is not defined.`);
+        }
+        var result = functions[name](...args);
+        setGlobalError(Game.getVar('error'), Game.getVar('error_desc'));
+        return result;
+    },
+
+    // Checks if a function exists (is defined).
+    functionexists(name) {
+        if (arguments.length !== 1) {
+            throw new Error('The functionexists() function takes 1 argument.');
+        }
+        if (typeof name !== 'string') {
+            throw new Error('Invalid argument #1 for function functionexists(): it must be a string.');
+        }
+        name = name.toLowerCase().trim();
+        return typeof functions[name] === 'function';
+    },
+
+    /**
      * Value and variable state check functions
      */
 

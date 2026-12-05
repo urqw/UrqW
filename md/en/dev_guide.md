@@ -48,6 +48,8 @@
 | [FileExists](#fileexists) | Checks if a file exists in a game package. |
 | [FileURL](#fileurl) | Returns the relative URL of a file from a game package. |
 | [Floor](#floor) | Returns a number rounded down to the closest integer. |
+| [FunctionCall](#functioncall) | Calls a function with arguments. |
+| [FunctionExists](#functionexists) | Checks if a function exists (is defined). |
 | [Int](#int) | Returns the integer part of a number by removing any fractional digits. |
 | [IsArray](#isarray) | Checks whether a value has the reference type array. |
 | [IsBoolean](#isboolean) | Checks whether a value has the primitive type boolean. |
@@ -127,6 +129,62 @@
 #### FileURL
 
 #### Floor
+
+#### FunctionCall
+
+Calls a function with arguments.
+
+```
+FunctionCall ( "function" [, param_1 [, param_2 [, param_N]]] )
+```
+
+##### Parameters
+
+| Parameter | Description |
+| --- | --- |
+| function | The name of function to call as a string. |
+| param | Arguments to be passed to the function being invoked. See Remarks below. |
+
+##### Return Value
+
+* Success: The return value of the called function. Both the error variable and the error_desc variable may contain values if the called function set them.
+* Failure: The value of the error and error_desc variables is set and program execution stops.
+
+##### Remarks
+
+Arguments must be passed to functions individually. See example for a demonstration.
+
+##### Example
+
+```
+s_function = "Max"
+n_max_number = FunctionCall(s_function, 1, 2, 3)
+```
+
+#### FunctionExists
+
+Checks if a function exists (is defined).
+
+```
+FunctionExists ( "function" )
+```
+
+##### Parameters
+
+| Parameter | Description |
+| --- | --- |
+| function | The name of function to check as a string. |
+
+##### Return Value
+
+Returns true if the function is defined; otherwise, false.
+
+##### Example
+
+```
+s_function = "PluginFunction"
+if FunctionExists(s_function) then result = PluginFunction(123) else result = false
+```
 
 #### Int
 
