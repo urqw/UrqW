@@ -17,6 +17,7 @@
 	+ Added: The varkill operator to delete a specific variable or all variables.
 	+ Added: Exponentiation operator `^` (right-associative).
 	+ Added: Negation operator `!` as a full synonym for `not` (only without special compatibility modes).
+	+ Added: Support for nested conditional statements.
 	+ Added: The backslash character in string literals escapes quotes and itself (only without special compatibility modes).
 	+ Added: System variables:
 		- hide_use - hide or show all usage options for all inventory items.

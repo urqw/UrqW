@@ -24,35 +24,16 @@ Parser.prototype.parse = function(line) {
     var command = expl.slice(1).join(' ');
 
     if (operand == 'if') {
-        var cond = line.substring(line.indexOf('if ') + 3, line.indexOf(' then '));
-
-        var then;
-        var els;
-        var ifline = line;
-
-        // todo Convert to Reverse Polish notation
-        if (ifline.indexOf(' if ') != -1) {
-            ifline = ifline.substring(0, ifline.indexOf(' if ') + 1)
-        }
-
-        if (ifline.indexOf(' else ') == -1) {
-            then = line.substring(line.indexOf(' then ') + 6);
-            els = false;
-        } else {
-            then = line.substring(line.indexOf(' then ') + 6, line.indexOf(' else '));
-            els = line.substring(line.indexOf(' else ') + 6);
-        }
-
-        var conditionResult = Expression(this.openTags(cond));
-
-        if (toBoolean(conditionResult)) {
-            this.parse(then);
-        } else {
-            if (els) {
-                this.parse(els);
+        // Find the matching 'then' and 'else' considering nesting
+        var ifResult = this.parseIfStatement(line);
+        if (ifResult) {
+            var conditionResult = Expression(this.openTags(ifResult.condition));
+            if (toBoolean(conditionResult)) {
+                this.parse(ifResult.thenBranch);
+            } else if (ifResult.elseBranch) {
+                this.parse(ifResult.elseBranch);
             }
         }
-
         return;
     } else if (operand == 'btn') {
         var xbtn = command.split(',');
@@ -232,6 +213,82 @@ Parser.prototype.parse = function(line) {
             }
     }
 
+};
+
+/**
+ * Parse nested if statement
+ * @param {string} line - full if statement line
+ * @returns {{condition: string, thenBranch: string, elseBranch: string|null}|null}
+ */
+Parser.prototype.parseIfStatement = function(line) {
+    // Remove leading 'if '
+    var rest = line.substring(3).trim();
+
+    // Find the condition (up to first 'then' at same nesting level)
+    var depth = 0;
+    var i = 0;
+    var thenPos = -1;
+
+    while (i < rest.length) {
+        if (rest.substr(i, 3) === 'if ') {
+            depth++;
+            i += 3;
+        } else if (rest.substr(i, 5) === ' then') {
+            if (depth === 0) {
+                thenPos = i;
+                break;
+            } else {
+                depth--;
+                i += 5;
+            }
+        } else {
+            i++;
+        }
+    }
+
+    if (thenPos === -1) {
+        console.log('Malformed if statement: ' + line);
+        return null;
+    }
+
+    var condition = rest.substring(0, thenPos).trim();
+    var afterThen = rest.substring(thenPos + 5).trim();
+
+    // Find the matching 'else' considering nesting
+    var elsePos = -1;
+    var elseDepth = 0;
+    i = 0;
+
+    while (i < afterThen.length) {
+        if (afterThen.substr(i, 3) === 'if ') {
+            elseDepth++;
+            i += 3;
+        } else if (afterThen.substr(i, 5) === ' else') {
+            if (elseDepth === 0) {
+                elsePos = i;
+                break;
+            } else {
+                elseDepth--;
+                i += 5;
+            }
+        } else {
+            i++;
+        }
+    }
+
+    if (elsePos !== -1) {
+        return {
+            condition: condition,
+            thenBranch: afterThen.substring(0, elsePos).trim(),
+            elseBranch: afterThen.substring(elsePos + 5).trim()
+        };
+    } else {
+        return {
+            condition: condition,
+            thenBranch: afterThen,
+            elseBranch: null
+        };
+    }
 };
 
 /**
