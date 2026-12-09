@@ -208,6 +208,12 @@ Player.prototype.anykeyAction = function(keycode) {
  * @returns {boolean}
  */
 Player.prototype.inputAction = function(value) {
+    if (typeof Game.getVar(this.inf) === 'number') {
+        var num = Number(value);
+        if (/^[0-9.]+$/.test(value) && !isNaN(num)) {
+            value = num;
+        }
+    }
     this.setVar(this.inf, value);
 
     this.continue();

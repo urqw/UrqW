@@ -42,6 +42,7 @@
 	+ Added: Automatic HTML escaping (enabled by default in compatibility modes with RipURQ and URQ_DOS).
 	+ Changed: Variable names are now expected to consist of Latin letters, digits, underscores, and non-ASCII characters; however, the first character must not be a digit or underscore (only without special compatibility modes).
 	+ Changed: The clsb operator now only removes buttons, but does not clear text from links.
+	+ Changed: If a value is written to a variable of the number type using the input operator, and the string entered by the user looks like a number, then an implicit type conversion now occurs; the data is stored in the variable as a number, not as a string.
 	+ Changed: When comparing two strings, the `=` and `==` operators now perform a case-sensitive comparison (only without special compatibility modes and for compatibility mode with AkURQ).
 	+ Changed: When comparing a string with a number, the `=` and `==` operators now compare the length of the string to the number (only for compatibility mode with URQ_DOS).
 	+ Changed: Any non-zero number and non-empty string in a boolean context (e.g., in the condition of the `if` operator) is now interpreted as true. In compatibility mode with UrqW 1.x, the previous behavior is retained: positive numbers are interpreted as true, and zero and negative numbers are interpreted as false.
